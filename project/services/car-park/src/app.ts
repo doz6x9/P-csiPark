@@ -1,4 +1,5 @@
 import { createHandler } from '@atom-forge/rpc';
+import type { EventPayload } from '@pecsipark/contracts';
 import type { Runtime } from './layers';
 import { createModules } from './modules';
 import { createApi } from './api';
@@ -13,7 +14,8 @@ export function createApp(runtime: Runtime) {
 		await modules.carParks.seed();
 		await modules.carParks.load();
 		await runtime.bus.subscribe('car-park.gate-events', ['gate.entered', 'gate.exited'], async (name, payload) => {
-			await modules.carParks.handleGate(payload.carParkId, name === 'gate.entered' ? 'entered' : 'exited');
+			const { carParkId } = payload as EventPayload<'gate.entered'>;
+			await modules.carParks.handleGate(carParkId, name === 'gate.entered' ? 'entered' : 'exited');
 		});
 		// A consumer that starts later (or lost its read model) asks for the full state again.
 		await runtime.bus.subscribe('car-park.sync-requests', ['sync.requested'], async () => {
