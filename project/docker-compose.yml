@@ -1,0 +1,96 @@
+# The whole PécsiPark system: docker compose up --build, then open http://localhost:3000
+name: pecsipark
+
+x-service: &service
+  build: { context: ., target: service }
+  image: pecsipark-service
+  restart: unless-stopped
+  environment: &env
+    RABBITMQ_URL: amqp://guest:guest@rabbitmq:5672
+  depends_on:
+    postgres: { condition: service_healthy }
+    rabbitmq: { condition: service_healthy }
+
+services:
+  postgres:
+    image: mirror.gcr.io/library/postgres:17-alpine
+    environment:
+      POSTGRES_USER: pecsipark
+      POSTGRES_PASSWORD: pecsipark
+      POSTGRES_DB: pecsipark
+    volumes:
+      - ./docker/init-databases.sql:/docker-entrypoint-initdb.d/init-databases.sql:ro
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U pecsipark"]
+      interval: 3s
+      retries: 20
+
+  rabbitmq:
+    image: mirror.gcr.io/library/rabbitmq:4-management-alpine
+    ports: ["15672:15672"]
+    healthcheck:
+      test: ["CMD", "rabbitmq-diagnostics", "-q", "ping"]
+      interval: 5s
+      retries: 30
+
+  car-park:
+    <<: *service
+    working_dir: /app/services/car-park
+    environment:
+      <<: *env
+      DATABASE_URL: postgres://pecsipark:pecsipark@postgres:5432/carpark_db
+    ports: ["4001:4001"]
+
+  gate-simulator:
+    <<: *service
+    working_dir: /app/services/gate-simulator
+    environment:
+      <<: *env
+      SIM_SPEED: ${SIM_SPEED:-1}
+      SIM_START_HOUR: ${SIM_START_HOUR:-}
+    depends_on:
+      rabbitmq: { condition: service_healthy }
+      car-park: { condition: service_started }
+    ports: ["4002:4002"]
+
+  finder:
+    <<: *service
+    working_dir: /app/services/finder
+    environment:
+      <<: *env
+      DATABASE_URL: postgres://pecsipark:pecsipark@postgres:5432/finder_db
+    ports: ["4003:4003"]
+
+  alerts:
+    <<: *service
+    working_dir: /app/services/alerts
+    environment:
+      <<: *env
+      DATABASE_URL: postgres://pecsipark:pecsipark@postgres:5432/alerts_db
+    ports: ["4004:4004"]
+
+  web:
+    build: { context: ., target: web }
+    image: pecsipark-web
+    restart: unless-stopped
+    environment:
+      <<: *env
+      DATABASE_URL: postgres://pecsipark:pecsipark@postgres:5432/web_db
+      CAR_PARK_URL: http://car-park:4001
+      GATE_SIMULATOR_URL: http://gate-simulator:4002
+      FINDER_URL: http://finder:4003
+      ALERTS_URL: http://alerts:4004
+      ORIGIN: http://localhost:3000
+      ADMIN_EMAIL: ${ADMIN_EMAIL:-admin@pecsipark.local}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:-change-me-please}
+    depends_on:
+      postgres: { condition: service_healthy }
+      rabbitmq: { condition: service_healthy }
+      car-park: { condition: service_started }
+      finder: { condition: service_started }
+      alerts: { condition: service_started }
+    ports: ["3000:3000"]
+
+volumes:
+  pgdata:

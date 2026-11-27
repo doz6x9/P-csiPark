@@ -1,0 +1,8 @@
+**/node_modules
+**/.svelte-kit
+**/build
+**/migrations
+**/.env
+**/.env.*
+!**/.env.example
+docs

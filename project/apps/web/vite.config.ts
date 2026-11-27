@@ -13,20 +13,18 @@ export default defineConfig({
 					filename.split(/[/\\]/).includes('node_modules') ? undefined : true
 			},
 
-			// Node-szerver (Bun alatt fut); az oldalak kéréskor renderelődnek.
+			// Node server (run under Bun); pages render on request.
 			adapter: adapter()
 		})
 	],
 	ssr: {
-		// Közvetlenül a node_modules-ból töltődnek: a Vite SSR előcsomagolása elrontja a Prisma 8 pg driverét és a natív modulokat.
+		// Loaded straight from node_modules: Vite's SSR pre-bundling breaks the Prisma 8 pg driver.
 		external: [
 			'@prisma/orm-postgres',
 			'@prisma/orm-target-postgres',
 			'@prisma/orm-family-sql',
 			'@prisma/orm-framework',
 			'pg',
-			'sharp',
-			'nodemailer',
 			'lru-cache'
 		]
 	}
