@@ -2,7 +2,11 @@
 	"name": "pecsipark",
 	"private": true,
 	"type": "module",
-	"workspaces": ["apps/*", "services/*", "packages/*"],
+	"workspaces": [
+		"apps/*",
+		"services/*",
+		"packages/*"
+	],
 	"scripts": {
 		"test": "bun test",
 		"test:unit": "bun test --path-ignore-patterns '**/*.int.test.ts'",
@@ -10,6 +14,7 @@
 		"e2e": "bun run scripts/e2e.ts"
 	},
 	"devDependencies": {
+		"@atom-forge/rpc": "^0.3.19",
 		"@types/bun": "^1.4.4",
 		"typescript": "^6.0.3"
 	},

@@ -5,6 +5,7 @@
     "": {
       "name": "pecsipark",
       "devDependencies": {
+        "@atom-forge/rpc": "^0.3.19",
         "@types/bun": "^1.4.4",
         "typescript": "^6.0.3",
       },
