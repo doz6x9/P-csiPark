@@ -46,8 +46,10 @@ async function ok<T>(promise: Promise<{ isOK(): boolean; status: string; result?
 function listen(cookie: string) {
 	const events: { event: string; data: unknown }[] = [];
 	const controller = new AbortController();
+	let opened = false;
 	const done = (async () => {
 		const res = await fetch(`${base}/events`, { headers: { cookie }, signal: controller.signal });
+		opened = res.ok && (res.headers.get('content-type') ?? '').startsWith('text/event-stream');
 		const reader = res.body!.pipeThrough(new TextDecoderStream()).getReader();
 		let buffer = '';
 		for (;;) {
@@ -64,7 +66,7 @@ function listen(cookie: string) {
 			}
 		}
 	})().catch(() => {});
-	return { events, stop: () => (controller.abort(), done) };
+	return { events, opened: () => opened, stop: () => (controller.abort(), done) };
 }
 
 async function waitFor<T>(what: string, probe: () => T | undefined | Promise<T | undefined>, timeoutMs = 10_000) {
@@ -107,8 +109,9 @@ check(!adminDenied.isOK(), 'a normal user cannot use the admin API');
 await ok(user.api.watching.watch.$command({ carParkId: target.id, kind: 'free_again' }), `the user watches ${target.name}`);
 
 const stream = listen(user.cookie());
-await waitFor('the live stream sends car-park updates', () => stream.events.find((e) => e.event === 'occupancy'));
-check(true, 'the live stream sends car-park updates');
+// At night with the simulator at real speed no car may move for minutes, so only the connection is checked here;
+// the events themselves are checked after the admin closes the car park.
+if (await waitFor('the live stream opens', () => stream.opened())) check(true, 'the live stream opens');
 
 await ok(admin.api.auth.login.$command({ email: adminEmail, password: adminPassword }), 'the admin signs in');
 try {
