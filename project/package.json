@@ -1,0 +1,22 @@
+{
+	"name": "pecsipark",
+	"private": true,
+	"type": "module",
+	"workspaces": ["apps/*", "services/*", "packages/*"],
+	"scripts": {
+		"test": "bun test",
+		"test:unit": "bun test --path-ignore-patterns '**/*.int.test.ts'",
+		"check": "bun run --filter '*' check",
+		"e2e": "bun run scripts/e2e.ts"
+	},
+	"devDependencies": {
+		"@types/bun": "^1.4.4",
+		"typescript": "^6.0.3"
+	},
+	"overrides": {
+		"@prisma/orm-toolchain": "8.0.0-rc.22",
+		"@prisma/orm-framework": "8.0.0-rc.22",
+		"@prisma/orm-family-sql": "8.0.0-rc.22",
+		"@prisma/orm-target-postgres": "8.0.0-rc.22"
+	}
+}

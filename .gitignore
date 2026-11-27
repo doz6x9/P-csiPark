@@ -12,3 +12,7 @@ Thumbs.db
 vite.config.js.timestamp-*
 vite.config.ts.timestamp-*
 coverage
+
+# Prisma 8 local database refs written by `prisma db update`
+project/services/*/migrations/
+project/apps/*/migrations/

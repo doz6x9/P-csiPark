@@ -1,0 +1,21 @@
+{
+	"name": "@pecsipark/service-kit",
+	"version": "0.1.0",
+	"private": true,
+	"type": "module",
+	"exports": {
+		".": "./src/index.ts"
+	},
+	"scripts": {
+		"check": "tsc -p tsconfig.json"
+	},
+	"dependencies": {
+		"@atom-forge/rpc": "^0.3.19",
+		"@pecsipark/contracts": "workspace:*",
+		"amqplib": "^0.10.9",
+		"zod": "^4.6.7"
+	},
+	"devDependencies": {
+		"@types/amqplib": "^0.10.7"
+	}
+}

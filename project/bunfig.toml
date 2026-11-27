@@ -1,0 +1,3 @@
+[test]
+# Integration tests (*.int.test.ts) need TEST_DATABASE_URL; without it they skip themselves.
+root = "."
