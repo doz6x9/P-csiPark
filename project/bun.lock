@@ -47,6 +47,19 @@
         "prisma": "8.0.0-rc.29",
       },
     },
+    "services/gate-simulator": {
+      "name": "@pecsipark/gate-simulator",
+      "version": "0.1.0",
+      "dependencies": {
+        "@atom-forge/env-reader": "^0.2.0",
+        "@atom-forge/laminar": "^0.5.0",
+        "@atom-forge/rpc": "^0.3.19",
+        "@pecsipark/contracts": "workspace:*",
+        "@pecsipark/service-kit": "workspace:*",
+        "dotenv": "^18.0.9",
+        "zod": "^4.6.7",
+      },
+    },
   },
   "overrides": {
     "@prisma/orm-family-sql": "8.0.0-rc.22",
@@ -360,6 +373,8 @@
     "@pecsipark/car-park": ["@pecsipark/car-park@workspace:services/car-park"],
 
     "@pecsipark/contracts": ["@pecsipark/contracts@workspace:packages/contracts"],
+
+    "@pecsipark/gate-simulator": ["@pecsipark/gate-simulator@workspace:services/gate-simulator"],
 
     "@pecsipark/service-kit": ["@pecsipark/service-kit@workspace:packages/service-kit"],
 
