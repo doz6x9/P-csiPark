@@ -16,3 +16,6 @@ coverage
 # Prisma 8 local database refs written by `prisma db update`
 project/services/*/migrations/
 project/apps/*/migrations/
+
+# `bun run local`: embedded database files
+project/.local/
