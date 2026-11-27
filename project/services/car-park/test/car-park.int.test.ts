@@ -44,6 +44,12 @@ describe.skipIf(!url)('Car Park Service (Postgres + in-memory bus)', () => {
 		expect(bus.eventsOf('occupancy.updated')).toHaveLength(5);
 	});
 
+	test('announces every car park again when a consumer asks for a sync', async () => {
+		bus.clear();
+		await bus.publish('sync.requested', { service: 'finder', at: '2026-12-01T08:00:00.000Z' });
+		expect(bus.eventsOf('carpark.changed')).toHaveLength(5);
+	});
+
 	test('seeding again keeps admin edits', async () => {
 		await app.modules.carParks.update('mik-main', { capacity: 50 });
 		await app.modules.carParks.seed();

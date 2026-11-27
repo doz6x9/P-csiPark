@@ -42,13 +42,20 @@ export const alertCreatedSchema = z.object({
 	at: isoDate
 });
 
+/** A consumer that just started asks the Car Park Service to announce every car park again. */
+export const syncRequestedSchema = z.object({
+	service: z.string().min(1),
+	at: isoDate
+});
+
 /** Every event that travels through the broker, keyed by its routing key. */
 export const eventSchemas = {
 	'gate.entered': gateEventSchema,
 	'gate.exited': gateEventSchema,
 	'occupancy.updated': occupancyUpdatedSchema,
 	'carpark.changed': carParkChangedSchema,
-	'alert.created': alertCreatedSchema
+	'alert.created': alertCreatedSchema,
+	'sync.requested': syncRequestedSchema
 } as const;
 
 export type EventName = keyof typeof eventSchemas;
@@ -59,6 +66,7 @@ export type OccupancyUpdated = z.infer<typeof occupancyUpdatedSchema>;
 export type CarParkChanged = z.infer<typeof carParkChangedSchema>;
 export type AlertKind = z.infer<typeof alertKindSchema>;
 export type AlertCreated = z.infer<typeof alertCreatedSchema>;
+export type SyncRequested = z.infer<typeof syncRequestedSchema>;
 
 export function isEventName(name: string): name is EventName {
 	return Object.hasOwn(eventSchemas, name);

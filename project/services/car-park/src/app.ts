@@ -15,6 +15,10 @@ export function createApp(runtime: Runtime) {
 		await runtime.bus.subscribe('car-park.gate-events', ['gate.entered', 'gate.exited'], async (name, payload) => {
 			await modules.carParks.handleGate(payload.carParkId, name === 'gate.entered' ? 'entered' : 'exited');
 		});
+		// A consumer that starts later (or lost its read model) asks for the full state again.
+		await runtime.bus.subscribe('car-park.sync-requests', ['sync.requested'], async () => {
+			await modules.carParks.announceAll();
+		});
 		await modules.carParks.announceAll();
 	}
 
