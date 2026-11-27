@@ -1,0 +1,181 @@
+{
+  "source": "OpenStreetMap contributors (ODbL 1.0), via the Nominatim lookup API",
+  "capacityNote": "OSM has no capacity for these car parks: capacity = outline area / 25 m² per space, rounded",
+  "carParks": [
+    {
+      "id": "mik-main",
+      "name": "MIK Main",
+      "description": "Surface car park at the Boszorkány út entrance",
+      "osmWayId": "985424371",
+      "lat": 46.0806195,
+      "lon": 18.2106965,
+      "capacity": 39,
+      "outline": [
+        [
+          46.0807816,
+          18.2104768
+        ],
+        [
+          46.0804517,
+          18.2105703
+        ],
+        [
+          46.0804619,
+          18.2106458
+        ],
+        [
+          46.0804968,
+          18.2109016
+        ],
+        [
+          46.0807423,
+          18.210839
+        ],
+        [
+          46.0808239,
+          18.2108183
+        ],
+        [
+          46.0807816,
+          18.2104768
+        ]
+      ]
+    },
+    {
+      "id": "mik-south",
+      "name": "MIK South",
+      "description": "Street-side parking on Bálicsi út, next to the main car park",
+      "osmWayId": "985424373",
+      "lat": 46.0802212,
+      "lon": 18.2107183,
+      "capacity": 12,
+      "outline": [
+        [
+          46.0802768,
+          18.2105703
+        ],
+        [
+          46.0801302,
+          18.2106597
+        ],
+        [
+          46.0801795,
+          18.2108569
+        ],
+        [
+          46.0802629,
+          18.2108077
+        ],
+        [
+          46.0803276,
+          18.2107695
+        ],
+        [
+          46.0802768,
+          18.2105703
+        ]
+      ]
+    },
+    {
+      "id": "mik-east",
+      "name": "MIK East",
+      "description": "Surface car park on Damjanich utca, east side of the building",
+      "osmWayId": "985424376",
+      "lat": 46.0797619,
+      "lon": 18.2132777,
+      "capacity": 32,
+      "outline": [
+        [
+          46.0799153,
+          18.2130991
+        ],
+        [
+          46.0795888,
+          18.213177
+        ],
+        [
+          46.0796085,
+          18.2134531
+        ],
+        [
+          46.0799411,
+          18.2133805
+        ],
+        [
+          46.0799153,
+          18.2130991
+        ]
+      ]
+    },
+    {
+      "id": "mik-north",
+      "name": "MIK North",
+      "description": "Car park on Bornemissza Gergely utca, north side of the campus",
+      "osmWayId": "415353897",
+      "lat": 46.0813991,
+      "lon": 18.2125318,
+      "capacity": 24,
+      "outline": [
+        [
+          46.0814798,
+          18.2123274
+        ],
+        [
+          46.0813065,
+          18.2123383
+        ],
+        [
+          46.0813185,
+          18.2127362
+        ],
+        [
+          46.0814919,
+          18.2127253
+        ],
+        [
+          46.0814798,
+          18.2123274
+        ]
+      ]
+    },
+    {
+      "id": "jurisics",
+      "name": "Jurisics utca",
+      "description": "Public car park on Jurisics Miklós utca, just north of the campus",
+      "osmWayId": "695983584",
+      "lat": 46.0818556,
+      "lon": 18.2102118,
+      "capacity": 49,
+      "outline": [
+        [
+          46.0822044,
+          18.2100898
+        ],
+        [
+          46.0815768,
+          18.2101936
+        ],
+        [
+          46.0815966,
+          18.2103249
+        ],
+        [
+          46.0821146,
+          18.2102275
+        ],
+        [
+          46.0821571,
+          18.2108336
+        ],
+        [
+          46.0822598,
+          18.2108186
+        ],
+        [
+          46.0822044,
+          18.2100898
+        ]
+      ]
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+// use prisma-8
+
+// Car Park Service data contract: the car parks and their current occupancy.
+model CarPark {
+  id          String   @id
+  name        String
+  description String
+  osmWayId    String?
+  lat         Float
+  lon         Float
+  /// The outline as a JSON array of [lat, lon] points (from OpenStreetMap).
+  outline     String
+  capacity    Int
+  occupied    Int      @default(0)
+  closed      Boolean  @default(false)
+  updatedAt   DateTime @onCreate(now()) @onUpdate(now())
+}

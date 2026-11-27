@@ -1,0 +1,24 @@
+import { createHandler } from '@atom-forge/rpc';
+import type { Runtime } from './layers';
+import { createModules } from './modules';
+import { createApi } from './api';
+
+/** Assembles the service: Runtime → Modules → Api, the RPC handler, and the event subscriptions. */
+export function createApp(runtime: Runtime) {
+	const modules = createModules(runtime);
+	const api = createApi(runtime, modules);
+	const rpcHandler = createHandler(api, '/rpc');
+
+	async function start() {
+		await modules.carParks.seed();
+		await modules.carParks.load();
+		await runtime.bus.subscribe('car-park.gate-events', ['gate.entered', 'gate.exited'], async (name, payload) => {
+			await modules.carParks.handleGate(payload.carParkId, name === 'gate.entered' ? 'entered' : 'exited');
+		});
+		await modules.carParks.announceAll();
+	}
+
+	return { modules, api, rpcHandler, start };
+}
+
+export type App = ReturnType<typeof createApp>;
