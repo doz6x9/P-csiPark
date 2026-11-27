@@ -4,7 +4,22 @@ PécsiPark helps students and staff find a car park with free spaces around the 
 
 The system is made of four TypeScript microservices (Car Park, Gate Simulator, Finder, Alerts) that communicate through RabbitMQ, plus a SvelteKit web app that acts as the client and API gateway. It is built on the [AtomForge](https://atomforge.eu) building blocks.
 
-**Status:** planning. The scope, architecture and plan are in [docs/01-scope-and-plan.md](docs/01-scope-and-plan.md).
+**Status:** the MVP works end to end: live map, finder, sign-in, watches and alerts, admin page, installable PWA, Docker Compose and a no-Docker local mode. See [docs/05-running-and-testing.md](docs/05-running-and-testing.md) to run it.
+
+## Quick start
+
+```sh
+cd project
+docker compose up --build        # or, without Docker: bun install && bun run local
+```
+
+Then open http://localhost:3000 (admin: `admin@pecsipark.local` / `change-me-please`).
+
+## Results
+
+- 4 microservices (Car Park, Gate Simulator, Finder, Alerts) and a SvelteKit client/gateway, communicating through RabbitMQ events and RPC.
+- Real car-park outlines around PTE MIK from OpenStreetMap, with simulated barrier-gate traffic.
+- 115 automated tests (unit and integration against Postgres) and a 20-step end-to-end check through the gateway.
 
 ## Architecture at a glance
 
@@ -39,4 +54,8 @@ The status of each task is tracked on the GitHub Projects Kanban board (Todo →
 
 ## Documentation
 
-- [Scope and plan](docs/01-scope-and-plan.md): goals, scope, tech stack, architecture, data model, map data, weekly plan, risks and demo scenario
+- [Scope and plan](docs/01-scope-and-plan.md): goals, scope, tech stack, first architecture, map data, weekly plan, risks
+- [Architecture](docs/02-architecture.md): the parts, inside a service, the web app and PWA, deployment
+- [Communication](docs/03-communication.md): RabbitMQ events, main flows, the public and internal RPC APIs, the live stream
+- [Data model](docs/04-data-model.md): one database per service, ER diagram, the car parks
+- [Running and testing](docs/05-running-and-testing.md): Docker, no-Docker mode, development, tests, demo script

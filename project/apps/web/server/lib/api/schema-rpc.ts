@@ -6,7 +6,7 @@ type Ctx = Parameters<Parameters<typeof rpc.query>[0]>[1];
 /**
  * RPC methods validated by a whole zod schema (one from `shared/schemas`), unlike `rpc.zod`, which takes an object
  * shape and so drops refinements and transforms. The handler parses the arguments after the middlewares; a rejected
- * call answers `INVALID_ARGUMENT` with the issues, whose messages are the schema's Hungarian ones. The client types
+ * call answers `INVALID_ARGUMENT` with the issues, whose messages are the schema's own (English) ones. The client types
  * the arguments as the schema's input.
  *
  *     create: withSchema(NewProjectSchema).command((input, ctx) => …)
