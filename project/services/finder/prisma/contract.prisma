@@ -1,0 +1,27 @@
+// use prisma-8
+
+// Finder Service data contract: its own copy of the car parks (built from events) and the occupancy history.
+
+/// Read model of a car park, kept up to date from carpark.changed and occupancy.updated.
+model KnownCarPark {
+  id        String   @id
+  name      String
+  lat       Float
+  lon       Float
+  capacity  Int
+  occupied  Int      @default(0)
+  closed    Boolean  @default(false)
+  updatedAt DateTime @onCreate(now()) @onUpdate(now())
+}
+
+/// One point of the occupancy history, used for the trend and the charts.
+model OccupancySample {
+  id        Int      @id @default(autoincrement())
+  carParkId String
+  occupied  Int
+  capacity  Int
+  free      Int
+  at        DateTime
+
+  @@index([carParkId, at])
+}
