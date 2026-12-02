@@ -1,0 +1,9 @@
+{
+	"extends": "$app/tsconfig",
+	"compilerOptions": {
+		"strict": true,
+		"resolveJsonModule": true,
+		"types": ["$app/types", "bun"]
+	},
+	"include": ["src", "server", "shared", "vite.config.ts", "prisma.config.ts"]
+}
