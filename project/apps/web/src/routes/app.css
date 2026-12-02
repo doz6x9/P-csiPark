@@ -1,7 +1,19 @@
-/* Tailwind + az @atom-forge/ui témája. */
+/* Tailwind + the @atom-forge/ui theme. */
 @import 'tailwindcss';
 @import '../../node_modules/@atom-forge/ui/dist/core/theme.css';
 
-/* a könyvtár komponenseinek osztályai a node_modules-ban vannak: a Tailwind alapból nem nézi át */
+/* the library components' classes live in node_modules, which Tailwind does not scan by default */
 @source '../../node_modules/@atom-forge/ui/dist';
 @source '.';
+
+/* PécsiPark accent: teal instead of the default orange (parking signage feel). */
+@layer theme {
+	:root, .light {
+		--color-accent: var(--color-teal-700);
+		--color-ring: var(--color-teal-700);
+	}
+	.dark {
+		--color-accent: var(--color-teal-500);
+		--color-ring: var(--color-teal-500);
+	}
+}
