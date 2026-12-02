@@ -1,0 +1,28 @@
+// use prisma-8
+
+// Alerts Service data contract: what users watch, and the alerts they received.
+
+/// A user's watch on a car park. kind: free_again (tell me when it has space) or almost_full.
+model Watch {
+  id        String   @id @onCreate(uuid(7))
+  userId    String
+  carParkId String
+  kind      String
+  createdAt DateTime @onCreate(now())
+
+  @@unique([userId, carParkId, kind])
+  @@index([carParkId])
+}
+
+/// An alert shown in the user's notification panel.
+model Alert {
+  id        String   @id @onCreate(uuid(7))
+  userId    String
+  carParkId String
+  kind      String
+  text      String
+  read      Boolean  @default(false)
+  createdAt DateTime @onCreate(now())
+
+  @@index([userId, createdAt])
+}
