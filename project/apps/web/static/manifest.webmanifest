@@ -1,0 +1,20 @@
+{
+	"name": "PécsiPark – parking at PTE MIK",
+	"short_name": "PécsiPark",
+	"description": "Live free parking spaces around the PTE Faculty of Engineering and Information Technology in Pécs.",
+	"start_url": "/",
+	"scope": "/",
+	"display": "standalone",
+	"orientation": "portrait-primary",
+	"background_color": "#ffffff",
+	"theme_color": "#0f766e",
+	"lang": "en",
+	"categories": ["navigation", "travel", "utilities"],
+	"icons": [
+		{ "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+		{ "src": "/icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
+		{ "src": "/icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" },
+		{ "src": "/icons/icon.svg", "sizes": "any", "type": "image/svg+xml" }
+	],
+	"shortcuts": [{ "name": "Find parking", "url": "/find", "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192" }] }]
+}

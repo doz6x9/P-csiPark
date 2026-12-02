@@ -1,8 +1,21 @@
 <!doctype html>
-<html lang="hu">
+<html lang="en">
 	<head>
 		<meta charset="utf-8" />
-		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+		<meta name="theme-color" content="#0f766e" />
+		<meta name="description" content="Live free parking spaces around the PTE Faculty of Engineering and Information Technology in Pécs." />
+		<link rel="manifest" href="/manifest.webmanifest" />
+		<link rel="icon" href="/icons/icon.svg" type="image/svg+xml" />
+		<link rel="apple-touch-icon" href="/icons/icon-192.png" />
+		<script>
+			// Apply the saved or system theme before the page paints (AtomForge UI reads the html.dark class).
+			try {
+				const saved = localStorage.getItem('dark');
+				const dark = saved !== null ? JSON.parse(saved) === true : matchMedia('(prefers-color-scheme: dark)').matches;
+				if (dark) document.documentElement.classList.add('dark');
+			} catch {}
+		</script>
 		%sveltekit.head%
 	</head>
 	<body data-sveltekit-preload-data="hover">
