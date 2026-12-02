@@ -3,7 +3,9 @@
 	"compilerOptions": {
 		"strict": true,
 		"resolveJsonModule": true,
+		"allowImportingTsExtensions": true,
 		"types": ["$app/types", "bun"]
 	},
-	"include": ["src", "server", "shared", "vite.config.ts", "prisma.config.ts"]
+	"include": ["src", "server", "shared", "test", "vite.config.ts", "prisma.config.ts"],
+	"exclude": ["src/service-worker"]
 }

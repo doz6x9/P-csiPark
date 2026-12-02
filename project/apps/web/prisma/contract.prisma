@@ -1,3 +1,23 @@
 // use prisma-8
 
-// Application data contract.
+// Web app / gateway data contract: user accounts and their sign-in sessions.
+
+/// role: "user" or "admin".
+model User {
+  id           String   @id @onCreate(uuid(7))
+  email        String   @unique
+  name         String
+  passwordHash String
+  role         String   @default("user")
+  createdAt    DateTime @onCreate(now())
+}
+
+/// A sign-in session. Only the SHA-256 hash of the cookie token is stored.
+model Session {
+  id        String   @id
+  userId    String
+  expiresAt DateTime
+  createdAt DateTime @onCreate(now())
+
+  @@index([userId])
+}

@@ -2,8 +2,15 @@ import { app } from './app';
 
 type Command = (args: string[]) => Promise<void>;
 
-// Parancsok: 'name': { run, help: 'name <args>  – what it does' }
-const commands: Record<string, { run: Command; help: string }> = {};
+// Commands: 'name': { run, help: 'name <args>  – what it does' }
+const commands: Record<string, { run: Command; help: string }> = {
+	'ensure-admin': {
+		run: async () => {
+			await app.modules.users.ensureAdmin();
+		},
+		help: 'ensure-admin   – create the admin from ADMIN_EMAIL / ADMIN_PASSWORD (or reset its password)'
+	}
+};
 
 const [name, ...args] = process.argv.slice(2);
 const command = name ? commands[name] : undefined;

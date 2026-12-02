@@ -7,7 +7,7 @@ export const middlewaresSupport = defineApiSupport((_config, _modules, self) => 
 		authRequiredMiddleware: makeServerMiddleware(async (ctx, next) => {
 			const actor = ctx.env.get(self.constants.ACTOR_KEY) as Actor | undefined;
 			if (!actor || !actor.isAuthenticated() || !ctx.env.get(self.constants.USER_KEY)) {
-				return rpc.error.permissionDenied({ message: 'Bejelentkezés szükséges.' });
+				return rpc.error.permissionDenied({ message: 'Please sign in first.' });
 			}
 			return await next();
 		}),
@@ -15,7 +15,7 @@ export const middlewaresSupport = defineApiSupport((_config, _modules, self) => 
 		requireAdminMiddleware: makeServerMiddleware(async (ctx, next) => {
 			const actor = ctx.env.get(self.constants.ACTOR_KEY) as Actor | undefined;
 			if (!actor || !actor.isAdmin()) {
-				return rpc.error.permissionDenied({ message: 'Adminisztrátori jogosultság szükséges.' });
+				return rpc.error.permissionDenied({ message: 'Only administrators can do this.' });
 			}
 			return await next();
 		})

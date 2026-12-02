@@ -1,14 +1,17 @@
 import type { Unit } from '@atom-forge/laminar';
 import { serviceCreatorFactory } from '../layers';
 import { prismaService } from './prisma';
-import { emailService } from './email';
+import { clientsService } from './clients';
+import { busService } from './bus';
 
 export type Services = {
 	prisma: Unit<typeof prismaService>;
-	email: Unit<typeof emailService>;
+	clients: Unit<typeof clientsService>;
+	bus: Unit<typeof busService>;
 };
 
 export const createServices = serviceCreatorFactory({
 	prisma: prismaService,
-	email: emailService
+	clients: clientsService,
+	bus: busService
 });

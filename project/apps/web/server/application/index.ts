@@ -4,10 +4,12 @@ import { createModules, type Modules } from './modules';
 import { type Api, createApi } from './api';
 import { type ApiSupport, createApiSupport } from './api-support';
 import type { PrismaConfig } from './services/prisma';
-import type { EmailConfig } from './services/email';
+import type { ClientsConfig } from './services/clients';
+import type { BusConfig } from './services/bus';
+import type { AuthConfig } from './modules/user/users';
 
 /** The runtime configuration the server application is built from (see server/app.ts). */
-export type Config = PrismaConfig & EmailConfig;
+export type Config = PrismaConfig & ClientsConfig & BusConfig & AuthConfig;
 
 /** The assembled server application: config, services, modules and the RPC API. */
 export type Server = {

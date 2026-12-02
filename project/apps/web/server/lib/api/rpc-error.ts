@@ -1,18 +1,20 @@
-import {rpc} from '@atom-forge/rpc';
-import type {ModuleError} from '../module/module-error';
+import { rpc } from '@atom-forge/rpc';
+import type { ModuleError } from '../module/module-error';
 
 const defaultMessages: Record<string, string> = {
-	PERMISSION_DENIED: 'Nincs jogosultságod ehhez a művelethez.',
-	USER_NOT_FOUND: 'A felhasználó nem található.',
-	NOT_FOUND: 'A keresett elem nem található.',
+	PERMISSION_DENIED: 'You are not allowed to do this.',
+	USER_NOT_FOUND: 'The user does not exist.',
+	NOT_FOUND: 'Not found.',
+	EMAIL_TAKEN: 'An account with this e-mail already exists.',
+	INVALID_CREDENTIALS: 'Wrong e-mail or password.'
 };
 
 export function moduleErrorToRpc(
 	error: ModuleError,
 	messages: Record<string, string> = {},
-	fallback = 'A műveletet nem sikerült végrehajtani.',
+	fallback = 'The request could not be completed.'
 ) {
 	const message = messages[error.code] ?? defaultMessages[error.code] ?? fallback;
-	if (error.is('PERMISSION_DENIED')) return rpc.error.permissionDenied({message});
+	if (error.is('PERMISSION_DENIED')) return rpc.error.permissionDenied({ message });
 	return rpc.error.make(error.code, message);
 }

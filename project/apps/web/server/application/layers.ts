@@ -5,7 +5,7 @@ import type { Api } from '#server/application/api/index';
 import type { Config } from '#server/application/index';
 import type { ApiSupport } from '#server/application/api-support/index';
 
-// A rétegek sorrendje: Config → Services → Modules → ApiSupport → Api. Egy réteg csak az alatta lévőket látja.
+// Layer order: Config → Services → Modules → ApiSupport → Api. A layer only sees the layers below it.
 
 type ServicesLayer = Layer<[Config], Services, [Config, Services]>;
 export const servicesLayer: ServicesLayer = makeLayer<FromLayer<ServicesLayer>>(([config], self) => [config, self]);

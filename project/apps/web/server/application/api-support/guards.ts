@@ -16,7 +16,7 @@ export const guardsSupport = defineApiSupport((_config, _modules, self) => {
 			const actor = ctx.env.get(self.constants.ACTOR_KEY) as Actor | undefined;
 			const user = ctx.env.get(self.constants.USER_KEY) as ActorUser | undefined;
 			if (!actor || !actor.isAuthenticated() || !user) {
-				return {ok: false as const, error: rpc.error.permissionDenied({message: 'Bejelentkezés szükséges.'})};
+				return {ok: false as const, error: rpc.error.permissionDenied({message: 'Please sign in first.'})};
 			}
 			return {ok: true as const, actor, user};
 		},
