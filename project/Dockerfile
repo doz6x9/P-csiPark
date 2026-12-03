@@ -15,7 +15,8 @@ RUN bun install --frozen-lockfile --ignore-scripts
 FROM deps AS service
 COPY . .
 COPY docker/start.sh /usr/local/bin/start
-RUN chmod +x /usr/local/bin/start
+# Strip Windows line endings, in case the checkout converted them.
+RUN sed -i 's/\r$//' /usr/local/bin/start && chmod +x /usr/local/bin/start
 ENV NODE_ENV=production
 CMD ["start", "bun", "src/main.ts"]
 
