@@ -1,9 +1,9 @@
-import { onShutdown, connectBus, startHttpServer } from '@pecsipark/service-kit';
+import { onShutdown, RabbitBus, startHttpServer } from '@pecsipark/service-kit';
 import { readConfig } from './config';
 import { createApp } from './app';
 
 const config = readConfig();
-const bus = await connectBus(config.rabbitmqUrl);
+const bus = await RabbitBus.connect(config.rabbitmqUrl);
 const app = createApp({ config, bus, now: () => new Date(), random: Math.random });
 await app.start();
 

@@ -24,19 +24,7 @@ $env:SIM_SPEED=60; $env:SIM_START_HOUR=7; docker compose up --build # Windows Po
 
 `docker compose down` stops it, and `docker compose down -v` also deletes the data. The RabbitMQ management UI is at http://localhost:15672 (guest / guest); the services answer `GET /health` on ports 4001 to 4004.
 
-## 2. Run without Docker
-
-Needs only [Bun](https://bun.sh) 1.4+ (Windows, macOS or Linux).
-
-```sh
-cd project
-bun install
-bun run local          # first run: creates the database and builds the web app (1-2 minutes)
-```
-
-Open **http://localhost:3000**. `bun run local` starts an embedded PostgreSQL (its files are in `project/.local/`), brings the four schemas up to date and runs the four services and the web app in one process. Instead of RabbitMQ they share an in-process event bus (`RABBITMQ_URL=memory`); the rest is the same code as in Docker. `SIM_SPEED`, `SIM_START_HOUR`, `ADMIN_EMAIL` and `ADMIN_PASSWORD` work the same way. Flags: `--build` rebuilds the web app after a change, `--reset` starts with an empty database. Ctrl+C stops everything.
-
-## 3. Run for development
+## 2. Run for development
 
 Needs [Bun](https://bun.sh) 1.4+, PostgreSQL and RabbitMQ (for example from the compose file: `docker compose up -d postgres rabbitmq`, after publishing their ports, or local installs).
 
@@ -55,7 +43,7 @@ bun run dev                 # services: watch mode; web app: Vite on http://loca
 
 The Gate Simulator needs no database: `cd services/gate-simulator && bun run dev`.
 
-## 4. Tests
+## 3. Tests
 
 ```mermaid
 flowchart LR
@@ -66,7 +54,7 @@ flowchart LR
 | --- | --- | --- |
 | `bun run test:unit` | 86 unit tests in 17 files | nothing |
 | `bun test` | unit + integration tests (115 in total) | the test databases below; without them the integration tests skip themselves |
-| `bun run e2e` | the 20-step end-to-end check | the system running (section 1 or 2) |
+| `bun run e2e` | the 20-step end-to-end check | the system running (section 1) |
 | `bun run check` | type checks of every package (`tsc`, `svelte-check`) | nothing |
 
 ### Integration tests
@@ -119,7 +107,7 @@ sequenceDiagram
 
 `E2E_BASE_URL`, `ADMIN_EMAIL` and `ADMIN_PASSWORD` override the defaults.
 
-## 5. Demo script (about 5 minutes)
+## 4. Demo script (about 5 minutes)
 
 1. Start with `SIM_SPEED=60 SIM_START_HOUR=7` and open the map: the car parks fill up during the morning rush.
 2. **Find parking**: the best choice changes as the near car parks fill up; set "I arrive" to 15 minutes to see a car park flagged as likely full.

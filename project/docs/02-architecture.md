@@ -150,6 +150,5 @@ flowchart LR
     cp & gs & fi & al & web --- rmq
 ```
 
-Without Docker, `bun run local` runs the same services in one process with an embedded PostgreSQL and an in-process event bus instead of RabbitMQ.
 
 Each container runs `docker/start.sh`, which retries `prisma db update` until Postgres accepts connections and then starts the service. If RabbitMQ goes away, a service exits and Docker restarts it; on start-up the consumers publish `sync.requested`, so they catch up with the current state.

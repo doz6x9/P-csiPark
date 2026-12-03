@@ -4,13 +4,13 @@ PécsiPark helps students and staff find a car park with free spaces around the 
 
 The system is made of four TypeScript microservices (Car Park, Gate Simulator, Finder, Alerts) that communicate through RabbitMQ, plus a SvelteKit web app that acts as the client and API gateway. It is built on the [AtomForge](https://atomforge.eu) building blocks.
 
-**Status:** the MVP works end to end: live map, finder, sign-in, watches and alerts, admin page, installable PWA, Docker Compose and a no-Docker local mode. See [docs/05-running-and-testing.md](docs/05-running-and-testing.md) to run it.
+**Status:** the MVP works end to end: live map, finder, sign-in, watches and alerts, admin page, installable PWA and Docker Compose. See [docs/05-running-and-testing.md](docs/05-running-and-testing.md) to run it.
 
 ## Quick start
 
 ```sh
 cd project
-docker compose up --build        # or, without Docker: bun install && bun run local
+docker compose up --build
 ```
 
 Then open http://localhost:3000 (admin: `admin@pecsipark.local` / `change-me-please`).
@@ -58,4 +58,4 @@ The status of each task is tracked on the GitHub Projects Kanban board (Todo →
 - [Architecture](docs/02-architecture.md): the parts, inside a service, the web app and PWA, deployment
 - [Communication](docs/03-communication.md): RabbitMQ events, main flows, the public and internal RPC APIs, the live stream
 - [Data model](docs/04-data-model.md): one database per service, ER diagram, the car parks
-- [Running and testing](docs/05-running-and-testing.md): Docker, no-Docker mode, development, tests, demo script
+- [Running and testing](docs/05-running-and-testing.md): Docker, development, tests, demo script

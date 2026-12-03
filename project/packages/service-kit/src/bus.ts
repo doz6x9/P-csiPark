@@ -47,59 +47,6 @@ export class MemoryBus implements EventBus {
 }
 
 /**
- * In-process bus for `bun run local`, where every service runs in one process without RabbitMQ. Unlike MemoryBus it
- * keeps no history, and it delivers like a broker would: asynchronously, in order per subscriber, and a
- * failing handler is logged without affecting the publisher or the other subscribers.
- */
-export class LocalBus implements EventBus {
-	private subscribers: { events: Set<EventName>; handler: EventHandler; queue: Promise<void> }[] = [];
-
-	async publish<N extends EventName>(name: N, payload: EventPayload<N>): Promise<void> {
-		const valid = parseEvent(name, payload);
-		for (const sub of this.subscribers) {
-			if (!sub.events.has(name)) continue;
-			sub.queue = sub.queue.then(async () => {
-				try {
-					await sub.handler(name, valid);
-				} catch (error) {
-					log.error(`failed to handle ${name}`, error);
-				}
-			});
-		}
-	}
-
-	async subscribe(_queue: string, events: EventName[], handler: EventHandler): Promise<void> {
-		this.subscribers.push({ events: new Set(events), handler, queue: Promise.resolve() });
-	}
-
-	async subscribeTransient(events: EventName[], handler: EventHandler): Promise<void> {
-		await this.subscribe('', events, handler);
-	}
-
-	/** Shared by everything in the process, so one part closing it must not cut off the others. */
-	async close(): Promise<void> {}
-}
-
-/** A bus that can also feed a live stream (the gateway uses this). */
-export type LiveBus = EventBus & {
-	subscribeTransient(events: EventName[], handler: EventHandler): Promise<void>;
-};
-
-const LOCAL_BUS = Symbol.for('pecsipark.local-bus');
-
-/**
- * Connects to the bus named by the URL: `memory` gives the process-wide LocalBus (for `bun run local`), anything
- * else is a RabbitMQ URL.
- */
-export async function connectBus(url: string): Promise<LiveBus> {
-	if (url === 'memory') {
-		const global = globalThis as { [LOCAL_BUS]?: LocalBus };
-		return (global[LOCAL_BUS] ??= new LocalBus());
-	}
-	return RabbitBus.connect(url);
-}
-
-/**
  * RabbitMQ implementation: one topic exchange, a durable queue per consuming service, persistent messages and
  * manual acknowledgements. When the broker connection drops the process exits, and Docker restarts it.
  */
