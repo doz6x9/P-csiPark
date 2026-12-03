@@ -52,10 +52,12 @@ flowchart LR
 
 | Command (in `project/`) | What runs | Needs |
 | --- | --- | --- |
-| `bun run test:unit` | 86 unit tests in 17 files | nothing |
-| `bun test` | unit + integration tests (115 in total) | the test databases below; without them the integration tests skip themselves |
+| `bun run test:unit` | 99 unit tests in 20 files | nothing |
+| `bun test` | unit + integration tests (128 in total) | the test databases below; without them the integration tests skip themselves |
 | `bun run e2e` | the 20-step end-to-end check | the system running (section 1) |
 | `bun run check` | type checks of every package (`tsc`, `svelte-check`) | nothing |
+
+GitHub Actions (`.github/workflows/ci.yml`) runs on every push to `main` and on pull requests: the type checks and unit tests, the integration tests against a PostgreSQL service container (it creates the four test databases and their tables), and `docker compose build`, which also builds the web app.
 
 ### Integration tests
 
