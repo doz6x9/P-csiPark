@@ -1,5 +1,7 @@
 # PécsiPark
 
+[![CI](https://github.com/doz6x9/P-csiPark/actions/workflows/ci.yml/badge.svg)](https://github.com/doz6x9/P-csiPark/actions/workflows/ci.yml)
+
 PécsiPark helps students and staff find a car park with free spaces around the **PTE Faculty of Engineering and Information Technology (MIK)** in Pécs. The app shows every nearby car park on a map with its live number of free spaces, whether it is filling up, and the walking time to the faculty. It recommends the best car park and alerts you when a car park you watch has free spaces again. It installs on a phone as a PWA (progressive web app).
 
 The system is made of four TypeScript microservices (Car Park, Gate Simulator, Finder, Alerts) that communicate through RabbitMQ, plus a SvelteKit web app that acts as the client and API gateway. It is built on the [AtomForge](https://atomforge.eu) building blocks.
@@ -13,7 +15,7 @@ cd project
 docker compose up --build
 ```
 
-Then open http://localhost:3000 (admin: `admin@pecsipark.local` / `change-me-please`).
+Docker starts PostgreSQL, RabbitMQ, the four services and the web app, so nothing else needs installing. Then open http://localhost:3000 (admin: `admin@pecsipark.local` / `change-me-please`).
 
 ## Results
 

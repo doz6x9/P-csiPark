@@ -66,10 +66,31 @@ jobs:
           (cd apps/web          && DATABASE_URL=$WEB_TEST_DATABASE_URL     bun run db:update)
       - run: bun test
 
-  docker:
-    name: Docker build
+  system:
+    name: Whole system in Docker (PostgreSQL, RabbitMQ, services, web) + end-to-end check
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
-      - name: Build every image (includes the web app build)
-        run: docker compose build
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.4.5
+      - run: bun install --frozen-lockfile
+      - name: Build and start everything
+        run: docker compose up -d --build
+      - name: Wait for PostgreSQL and the web app
+        run: |
+          docker compose exec -T postgres pg_isready -U pecsipark
+          docker compose exec -T postgres psql -U pecsipark -d pecsipark -Atc "select datname from pg_database where datname like '%_db' order by 1"
+          for i in $(seq 1 60); do
+            curl -fsS -o /dev/null http://localhost:3000 && echo "web app is up" && exit 0
+            sleep 3
+          done
+          echo "web app did not start in time"; exit 1
+      - name: End-to-end check through the gateway
+        run: bun run e2e
+      - name: Show the logs if something failed
+        if: failure()
+        run: docker compose ps && docker compose logs --no-color --tail 200
+      - name: Stop everything
+        if: always()
+        run: docker compose down -v

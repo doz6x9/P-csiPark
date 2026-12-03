@@ -57,7 +57,7 @@ flowchart LR
 | `bun run e2e` | the 20-step end-to-end check | the system running (section 1) |
 | `bun run check` | type checks of every package (`tsc`, `svelte-check`) | nothing |
 
-GitHub Actions (`.github/workflows/ci.yml`) runs on every push to `main` and on pull requests: the type checks and unit tests, the integration tests against a PostgreSQL service container (it creates the four test databases and their tables), and `docker compose build`, which also builds the web app.
+GitHub Actions (`.github/workflows/ci.yml`) runs on every push to `main` and on pull requests: the type checks and unit tests, the integration tests against a PostgreSQL service container (it creates the four test databases and their tables), and the whole system: `docker compose up` (PostgreSQL, RabbitMQ, the four services and the web app), then `bun run e2e` against it. A green run on the [Actions page](https://github.com/doz6x9/P-csiPark/actions/workflows/ci.yml) shows that everything, database included, starts and works together.
 
 ### Integration tests
 
